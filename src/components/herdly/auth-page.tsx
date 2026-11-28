@@ -15,6 +15,9 @@ export type LocalStaffItem = {
   created_at: string;
 };
 
+const DEMO_MANAGER_EMAIL = 'a13samsa@gmail.com';
+const DEMO_MANAGER_PASSWORD = 'Sayat123456!';
+
 export function saveLocalStaffUser(item: LocalStaffItem) {
   try {
     const raw = localStorage.getItem(LOCAL_STAFF_STORAGE_KEY);
@@ -53,6 +56,14 @@ export function AuthPage() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
+
+  const fillManagerCredentials = () => {
+    setRegister(false);
+    setEmail(DEMO_MANAGER_EMAIL);
+    setPassword(DEMO_MANAGER_PASSWORD);
+    setConfirm('');
+    setError('');
+  };
 
   const submit = async () => {
     setError('');
@@ -95,7 +106,7 @@ export function AuthPage() {
       (register ? name.trim() : '') ||
       (result.data.user?.user_metadata?.full_name as string) ||
       email.split('@')[0] ||
-      'Сотрудник';
+      'Руководитель';
 
     saveLocalStaffUser({
       id: result.data.user?.id || `local-user-${Date.now()}`,
@@ -186,6 +197,7 @@ export function AuthPage() {
           {busy ? 'Подождите...' : register ? 'Зарегистрироваться' : 'Войти'}
         </Button>
       </form>
+
       <div className="mt-5 text-center text-xs text-muted-foreground">
         {register ? 'Уже есть аккаунт?' : 'Нет аккаунта?'}{' '}
         <Button
@@ -199,6 +211,23 @@ export function AuthPage() {
           {register ? 'Войти' : 'Зарегистрироваться'}
         </Button>
       </div>
+
+      {!register && (
+        <div className="mt-5 rounded-lg border bg-muted/40 p-3 text-xs text-muted-foreground">
+          <div className="font-medium text-foreground">Вход для проверки (Руководитель):</div>
+          <div className="mt-1">Почта: {DEMO_MANAGER_EMAIL}</div>
+          <div>Пароль: {DEMO_MANAGER_PASSWORD}</div>
+          <Button
+            type="button"
+            variant="link"
+            className="mt-1 h-auto px-0 text-xs"
+            onClick={fillManagerCredentials}
+          >
+            Подставить данные руководителя
+          </Button>
+        </div>
+      )}
+
       {register && (
         <p className="mt-5 text-[10px] leading-relaxed text-muted-foreground">
           На время проверки новым сотрудникам открыт полный доступ руководителя.
