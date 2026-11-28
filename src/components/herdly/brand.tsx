@@ -1,0 +1,2 @@
+import { Sprout } from 'lucide-react';
+export function Brand({compact=false}:{compact?:boolean}) {return <div className={compact?'flex items-center gap-3':'brand'}><span className="brand-symbol"><Sprout size={24}/></span><div className="brand-copy"><div className="brand-name">herdly<span className="text-primary">.</span></div><div className="brand-subtitle">Digital Cattle Passport</div></div></div>}

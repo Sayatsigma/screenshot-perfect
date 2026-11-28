@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795856477883,
+      "tag": "0000_herdly_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795856768581,
+      "tag": "0001_herdly_import_and_permissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795857144833,
+      "tag": "0002_herdly_designated_manager",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795857224319,
+      "tag": "0003_herdly_calving_disposal_alerts",
+      "breakpoints": true
+    }
+  ]
+}

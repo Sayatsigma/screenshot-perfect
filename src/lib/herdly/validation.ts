@@ -1,0 +1,3 @@
+import { z } from 'zod';
+import {today} from './data';
+export const animalSchema=z.object({inj:z.string().trim().min(3,'Укажите ИНЖ (не менее 3 символов)'),inventory_number:z.string().trim().min(1,'Укажите инвентарный номер'),name:z.string().trim().min(1,'Укажите кличку'),sex:z.enum(['Самка','Самец']),breed:z.string().min(1,'Укажите породу'),birth_date:z.string().min(1,'Укажите дату рождения').refine(v=>v<=today(),'Дата рождения не может быть в будущем'),group_id:z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,'Выберите группу'),status:z.enum(['Активное','Дойное','Сухостой','Стельное','Молодняк','Выбыло']),notes:z.string(),mother_id:z.string(),father_id:z.string()});

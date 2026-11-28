@@ -10,33 +10,258 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnimalsRouteImport } from './routes/animals'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DisposalsRouteImport } from './routes/disposals'
+import { Route as GroupsRouteImport } from './routes/groups'
+import { Route as ImportRouteImport } from './routes/import'
+import { Route as MilkRouteImport } from './routes/milk'
+import { Route as MovementsRouteImport } from './routes/movements'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as PassportsRouteImport } from './routes/passports'
+import { Route as QualityRouteImport } from './routes/quality'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as ReproductionRouteImport } from './routes/reproduction'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TasksRouteImport } from './routes/tasks'
+import { Route as UsersRouteImport } from './routes/users'
+import { Route as VeterinaryRouteImport } from './routes/veterinary'
+import { Route as AnimalsIdRouteImport } from './routes/animals_.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnimalsRoute = AnimalsRouteImport.update({
+  id: '/animals',
+  path: '/animals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisposalsRoute = DisposalsRouteImport.update({
+  id: '/disposals',
+  path: '/disposals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GroupsRoute = GroupsRouteImport.update({
+  id: '/groups',
+  path: '/groups',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImportRoute = ImportRouteImport.update({
+  id: '/import',
+  path: '/import',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MilkRoute = MilkRouteImport.update({
+  id: '/milk',
+  path: '/milk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MovementsRoute = MovementsRouteImport.update({
+  id: '/movements',
+  path: '/movements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PassportsRoute = PassportsRouteImport.update({
+  id: '/passports',
+  path: '/passports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QualityRoute = QualityRouteImport.update({
+  id: '/quality',
+  path: '/quality',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReproductionRoute = ReproductionRouteImport.update({
+  id: '/reproduction',
+  path: '/reproduction',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasksRoute = TasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsersRoute = UsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VeterinaryRoute = VeterinaryRouteImport.update({
+  id: '/veterinary',
+  path: '/veterinary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnimalsIdRoute = AnimalsIdRouteImport.update({
+  id: '/animals_/$id',
+  path: '/animals/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/animals': typeof AnimalsRoute
+  '/auth': typeof AuthRoute
+  '/disposals': typeof DisposalsRoute
+  '/groups': typeof GroupsRoute
+  '/import': typeof ImportRoute
+  '/milk': typeof MilkRoute
+  '/movements': typeof MovementsRoute
+  '/notifications': typeof NotificationsRoute
+  '/passports': typeof PassportsRoute
+  '/quality': typeof QualityRoute
+  '/reports': typeof ReportsRoute
+  '/reproduction': typeof ReproductionRoute
+  '/settings': typeof SettingsRoute
+  '/tasks': typeof TasksRoute
+  '/users': typeof UsersRoute
+  '/veterinary': typeof VeterinaryRoute
+  '/animals/$id': typeof AnimalsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/animals': typeof AnimalsRoute
+  '/auth': typeof AuthRoute
+  '/disposals': typeof DisposalsRoute
+  '/groups': typeof GroupsRoute
+  '/import': typeof ImportRoute
+  '/milk': typeof MilkRoute
+  '/movements': typeof MovementsRoute
+  '/notifications': typeof NotificationsRoute
+  '/passports': typeof PassportsRoute
+  '/quality': typeof QualityRoute
+  '/reports': typeof ReportsRoute
+  '/reproduction': typeof ReproductionRoute
+  '/settings': typeof SettingsRoute
+  '/tasks': typeof TasksRoute
+  '/users': typeof UsersRoute
+  '/veterinary': typeof VeterinaryRoute
+  '/animals/$id': typeof AnimalsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/animals': typeof AnimalsRoute
+  '/auth': typeof AuthRoute
+  '/disposals': typeof DisposalsRoute
+  '/groups': typeof GroupsRoute
+  '/import': typeof ImportRoute
+  '/milk': typeof MilkRoute
+  '/movements': typeof MovementsRoute
+  '/notifications': typeof NotificationsRoute
+  '/passports': typeof PassportsRoute
+  '/quality': typeof QualityRoute
+  '/reports': typeof ReportsRoute
+  '/reproduction': typeof ReproductionRoute
+  '/settings': typeof SettingsRoute
+  '/tasks': typeof TasksRoute
+  '/users': typeof UsersRoute
+  '/veterinary': typeof VeterinaryRoute
+  '/animals_/$id': typeof AnimalsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/animals'
+    | '/auth'
+    | '/disposals'
+    | '/groups'
+    | '/import'
+    | '/milk'
+    | '/movements'
+    | '/notifications'
+    | '/passports'
+    | '/quality'
+    | '/reports'
+    | '/reproduction'
+    | '/settings'
+    | '/tasks'
+    | '/users'
+    | '/veterinary'
+    | '/animals/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/animals'
+    | '/auth'
+    | '/disposals'
+    | '/groups'
+    | '/import'
+    | '/milk'
+    | '/movements'
+    | '/notifications'
+    | '/passports'
+    | '/quality'
+    | '/reports'
+    | '/reproduction'
+    | '/settings'
+    | '/tasks'
+    | '/users'
+    | '/veterinary'
+    | '/animals/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/animals'
+    | '/auth'
+    | '/disposals'
+    | '/groups'
+    | '/import'
+    | '/milk'
+    | '/movements'
+    | '/notifications'
+    | '/passports'
+    | '/quality'
+    | '/reports'
+    | '/reproduction'
+    | '/settings'
+    | '/tasks'
+    | '/users'
+    | '/veterinary'
+    | '/animals_/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnimalsRoute: typeof AnimalsRoute
+  AuthRoute: typeof AuthRoute
+  DisposalsRoute: typeof DisposalsRoute
+  GroupsRoute: typeof GroupsRoute
+  ImportRoute: typeof ImportRoute
+  MilkRoute: typeof MilkRoute
+  MovementsRoute: typeof MovementsRoute
+  NotificationsRoute: typeof NotificationsRoute
+  PassportsRoute: typeof PassportsRoute
+  QualityRoute: typeof QualityRoute
+  ReportsRoute: typeof ReportsRoute
+  ReproductionRoute: typeof ReproductionRoute
+  SettingsRoute: typeof SettingsRoute
+  TasksRoute: typeof TasksRoute
+  UsersRoute: typeof UsersRoute
+  VeterinaryRoute: typeof VeterinaryRoute
+  AnimalsIdRoute: typeof AnimalsIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +273,147 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/animals': {
+      id: '/animals'
+      path: '/animals'
+      fullPath: '/animals'
+      preLoaderRoute: typeof AnimalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disposals': {
+      id: '/disposals'
+      path: '/disposals'
+      fullPath: '/disposals'
+      preLoaderRoute: typeof DisposalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/groups': {
+      id: '/groups'
+      path: '/groups'
+      fullPath: '/groups'
+      preLoaderRoute: typeof GroupsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/import': {
+      id: '/import'
+      path: '/import'
+      fullPath: '/import'
+      preLoaderRoute: typeof ImportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/milk': {
+      id: '/milk'
+      path: '/milk'
+      fullPath: '/milk'
+      preLoaderRoute: typeof MilkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/movements': {
+      id: '/movements'
+      path: '/movements'
+      fullPath: '/movements'
+      preLoaderRoute: typeof MovementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/passports': {
+      id: '/passports'
+      path: '/passports'
+      fullPath: '/passports'
+      preLoaderRoute: typeof PassportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quality': {
+      id: '/quality'
+      path: '/quality'
+      fullPath: '/quality'
+      preLoaderRoute: typeof QualityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reproduction': {
+      id: '/reproduction'
+      path: '/reproduction'
+      fullPath: '/reproduction'
+      preLoaderRoute: typeof ReproductionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasks': {
+      id: '/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof TasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/users': {
+      id: '/users'
+      path: '/users'
+      fullPath: '/users'
+      preLoaderRoute: typeof UsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/veterinary': {
+      id: '/veterinary'
+      path: '/veterinary'
+      fullPath: '/veterinary'
+      preLoaderRoute: typeof VeterinaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/animals_/$id': {
+      id: '/animals_/$id'
+      path: '/animals/$id'
+      fullPath: '/animals/$id'
+      preLoaderRoute: typeof AnimalsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnimalsRoute: AnimalsRoute,
+  AuthRoute: AuthRoute,
+  DisposalsRoute: DisposalsRoute,
+  GroupsRoute: GroupsRoute,
+  ImportRoute: ImportRoute,
+  MilkRoute: MilkRoute,
+  MovementsRoute: MovementsRoute,
+  NotificationsRoute: NotificationsRoute,
+  PassportsRoute: PassportsRoute,
+  QualityRoute: QualityRoute,
+  ReportsRoute: ReportsRoute,
+  ReproductionRoute: ReproductionRoute,
+  SettingsRoute: SettingsRoute,
+  TasksRoute: TasksRoute,
+  UsersRoute: UsersRoute,
+  VeterinaryRoute: VeterinaryRoute,
+  AnimalsIdRoute: AnimalsIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

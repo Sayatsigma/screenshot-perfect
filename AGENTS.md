@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Herdly architecture
+- Keep public workspace routes readable with database-marked demo rows; require a real session and database role policies for writes, so demonstration access never bypasses authentication.
+- Keep farm queries and typed record models in src/lib/herdly and shared workspace views in src/components/herdly; route files own unique page metadata.
+- Use one root identity-transition subscriber to refresh session-scoped queries and clear cached records on logout.
+- Use database triggers for audit history and group movements, so passport history stays transactional with animal changes.

@@ -1,0 +1,6 @@
+CREATE TABLE public.manager_bootstrap (email text PRIMARY KEY, consumed_at timestamptz);
+GRANT ALL ON public.manager_bootstrap TO service_role; ALTER TABLE public.manager_bootstrap ENABLE ROW LEVEL SECURITY;
+INSERT INTO public.manager_bootstrap(email) VALUES ('a13samsa@gmail.com');
+CREATE OR REPLACE FUNCTION public.create_herdly_profile() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$ DECLARE selected_role public.app_role := 'operator'; BEGIN INSERT INTO public.profiles(id,full_name) VALUES(new.id,coalesce(new.raw_user_meta_data->>'full_name','')); UPDATE public.manager_bootstrap SET consumed_at=now() WHERE email=lower(new.email) AND consumed_at IS NULL; IF FOUND THEN selected_role:='manager'; END IF; INSERT INTO public.user_roles(user_id,role) VALUES(new.id,selected_role); RETURN new; END $$;
+UPDATE public.user_roles SET role='manager' WHERE user_id IN(SELECT id FROM auth.users WHERE lower(email)='a13samsa@gmail.com');
+UPDATE public.manager_bootstrap SET consumed_at=now() WHERE email='a13samsa@gmail.com' AND EXISTS(SELECT 1 FROM auth.users WHERE lower(email)='a13samsa@gmail.com');
